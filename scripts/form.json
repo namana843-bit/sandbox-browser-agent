@@ -1,0 +1,17 @@
+{
+  "name": "practice-form",
+  "steps": [
+    {"action": "goto", "url": "https://www.selenium.dev/selenium/web/web-form.html"},
+    {"action": "read"},
+    {"action": "type", "selector": "input[name='my-text']", "text": "Naman Arora"},
+    {"action": "type", "selector": "textarea[name='my-textarea']", "text": "Filled by the sandbox browser agent, end to end."},
+    {"action": "select", "selector": "select[name='my-select']", "value": "2"},
+    {"action": "click", "selector": "#my-check-2"},
+    {"action": "click", "selector": "#my-radio-2"},
+    {"action": "scroll", "to": "bottom"},
+    {"action": "click", "selector": "button[type='submit']"},
+    {"action": "read"},
+    {"action": "screenshot"},
+    {"action": "done", "answer": "Form filled and submitted; the page came back with a confirmation."}
+  ]
+}

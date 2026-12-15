@@ -1,0 +1,11 @@
+{
+  "name": "practice-login",
+  "steps": [
+    {"action": "goto", "url": "https://practicetestautomation.com/practice-test-login/"},
+    {"action": "read"},
+    {"action": "login", "secret": "practice-login", "user_selector": "#username", "pass_selector": "#password", "submit_selector": "#submit"},
+    {"action": "read"},
+    {"action": "screenshot"},
+    {"action": "done", "answer": "Logged in to the practice site; the page shows the logged-in state."}
+  ]
+}

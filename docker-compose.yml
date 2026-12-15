@@ -1,0 +1,47 @@
+# The agent as a service, inside the sandbox.
+#
+# Put the secrets in a .env file next to this one (see .env.example), never in here:
+#   LLM_API_KEY=...
+#   SBAGENT_UI_PASS=...
+#
+#   docker compose up -d --build
+#
+# The port is bound to 127.0.0.1 on purpose. The task page can start runs and read
+# screenshots, so it stays on the host and is not published to the internet.
+services:
+  sbagent:
+    build: .
+    image: sbagent
+    container_name: sbagent-svc
+    restart: unless-stopped
+    command: python -m sbagent.server
+    ports:
+      - "127.0.0.1:8090:8090"
+    environment:
+      LLM_BASE_URL: ${LLM_BASE_URL:-https://api.openai.com/v1}
+      LLM_MODEL: ${LLM_MODEL:-gpt-4o-mini}
+      LLM_API_KEY: ${LLM_API_KEY:?set LLM_API_KEY in .env}
+      LLM_MIN_INTERVAL_S: ${LLM_MIN_INTERVAL_S:-0}
+      SBAGENT_UI_USER: ${SBAGENT_UI_USER:-admin}
+      SBAGENT_UI_PASS: ${SBAGENT_UI_PASS:?set SBAGENT_UI_PASS in .env}
+      SBAGENT_MAX_STEPS: ${SBAGENT_MAX_STEPS:-20}
+      SBAGENT_VISION: ${SBAGENT_VISION:-1}
+      SBAGENT_KEEP_IMAGES: ${SBAGENT_KEEP_IMAGES:-2}
+      SBAGENT_STATE_DIR: /app/state
+      SBAGENT_DOWNLOADS_DIR: /app/downloads
+      SBAGENT_UPLOAD_DIR: /app/uploads
+    volumes:
+      - ./runs:/app/runs
+      - ./downloads:/app/downloads
+      - ./state:/app/state
+      - ./uploads:/app/uploads:ro
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    mem_limit: 2g
+    pids_limit: 512
+    shm_size: 1g

@@ -1,3 +1,24 @@
+# Runtime data: never commit. Run records, downloads, uploads and saved sessions
+# all contain whatever the agent saw, and state/ holds live session cookies.
 runs/
-__pycache__/
+downloads/
+uploads/
+state/
+
+# Secrets
 .env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# Logs
+*.log
